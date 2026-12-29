@@ -89,12 +89,12 @@ async function processToJpeg(srcFd: number, destPath: string): Promise<boolean> 
     }
 
     packer = image.createImagePacker();
-    const out = fs.openSync(destPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+    const out: fs.File = await fs.open(destPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
     try {
       const options: image.PackingOption = { format: 'image/jpeg', quality: JPEG_QUALITY };
       await packer.packToFile(pixelMap, out.fd, options);
     } finally {
-      fs.closeSync(out);
+      await fs.close(out);
     }
     return true;
   } catch (e) {

@@ -166,8 +166,8 @@ export async function exportAll(context: Context, records: RecordItem[], passwor
         continue;
       }
       const src = `${context.filesDir}/images/${name}`;
-      if (fs.accessSync(src)) {
-        fs.copyFileSync(src, `${imagesDir}/${name}`, 0);
+      if (await fs.access(src)) {
+        await fs.copyFile(src, `${imagesDir}/${name}`, 0);
       }
     }
 
